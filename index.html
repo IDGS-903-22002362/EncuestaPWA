@@ -1,0 +1,141 @@
+  <!DOCTYPE html>
+  <html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aplicación de encuestas PWA para recolectar datos de forma offline" />
+    <meta name="theme-color" content="#3b82f6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Encuesta PWA" />
+    <title>Encuesta PWA</title>
+
+    <link rel="stylesheet" href="index.css" />
+    <link rel="icon" href="listalogo.png" />
+    <link rel="apple-touch-icon" href="listalogo.png" />
+    <link rel="manifest" href="./manifest.json" />
+  </head>    <script>
+      // Registro del Service Worker (PWA)
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js")
+            .then((registration) => {
+              console.log("Service Worker registrado:", registration);
+            })
+            .catch((error) => {
+              console.error("Error al registrar Service Worker:", error);
+            });
+        });
+      }
+    </script>
+
+    <body>
+      <h1>Encuesta PWA</h1>
+
+      <header>
+        <form id="survey-form">
+          <h2>Datos personales</h2>
+
+          <div class="field">
+            <label for="name">Nombre</label>
+            <input id="name" name="name" type="text" placeholder="Tu nombre" required />
+          </div>
+
+          <div class="field grid-2">
+            <div>
+              <label for="age">Edad</label>
+              <input id="age" name="age" type="number" min="15" max="99" placeholder="20" required />
+            </div>
+            <div>
+              <label for="city">Ciudad</label>
+              <input id="city" name="city" type="text" placeholder="León, Gto." />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="gender">Género</label>
+            <select id="gender" name="gender">
+              <option value="" selected disabled>Selecciona una opción</option>
+              <option>Femenino</option>
+              <option>Masculino</option>
+              <option>Prefiero no decirlo</option>
+              <option>Otro</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>¿Actualmente…?</label>
+            <div class="choices">
+              <label><input type="radio" name="status" value="Estudio" required /> Estudio</label>
+              <label><input type="radio" name="status" value="Trabajo" /> Trabajo</label>
+              <label><input type="radio" name="status" value="Ambos" /> Ambos</label>
+              <label><input type="radio" name="status" value="Otro" /> Otro</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Tecnologías favoritas</label>
+            <div class="choices wrap">
+              <label><input type="checkbox" name="tech" value="Angular" /> Angular</label>
+              <label><input type="checkbox" name="tech" value="Flutter" /> Flutter</label>
+              <label><input type="checkbox" name="tech" value="Kotlin" /> Kotlin</label>
+              <label><input type="checkbox" name="tech" value="Java" /> Java</label>
+              <label><input type="checkbox" name="tech" value="Python" /> Python</label>
+              <label><input type="checkbox" name="tech" value="Otro" /> Otro</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="hours">¿Cuántas horas programas a la semana?</label>
+            <input id="hours" name="hours" type="range" min="0" max="80" step="1" value="10" />
+            <div class="range-output"><span id="hoursValue">10</span> hrs/semana</div>
+          </div>
+
+          <div class="field">
+            <label>Satisfacción actual (1 = baja, 5 = alta)</label>
+            <div class="choices">
+              <label><input type="radio" name="satisfaction" value="1" required /> 1</label>
+              <label><input type="radio" name="satisfaction" value="2" /> 2</label>
+              <label><input type="radio" name="satisfaction" value="3" /> 3</label>
+              <label><input type="radio" name="satisfaction" value="4" /> 4</label>
+              <label><input type="radio" name="satisfaction" value="5" /> 5</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="comments">Comentarios</label>
+            <textarea id="comments" name="comments" rows="3" placeholder="Cuéntanos algo más..."></textarea>
+          </div>
+
+          <div class="field consent">
+            <label>
+              <input type="checkbox" id="consent" required />
+              Acepto que mis respuestas se guarden localmente en este dispositivo.
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="survey-submit">Guardar respuestas</button>
+            <button type="reset" class="ghost">Limpiar</button>
+          </div>
+        </form>
+      </header>
+
+      <main>
+        <section class="task-list">
+          <h2>Respuestas guardadas</h2>
+          <div id="responses"></div>
+        </section>
+      </main>
+
+      <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/dexie/4.2.0/dexie.min.js"
+        integrity="sha512-LuXLH9xON6/aAGYxi4Z1Dx8588Z80gY3iMmGtUlYmblUc1ulC/cGHuANXIvm8fnIWp5ShUk2MRBIWylGguXF9g=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+      ></script>
+
+      <script src="index.js"></script>
+    </body>
+  </html>
